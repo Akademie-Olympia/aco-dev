@@ -106,3 +106,18 @@ by adding a new one that names the old number; do not rewrite history.
 aco-gtk4 defines opt-in workspace styling for application surfaces, navigation and actions. Following user feedback,
 toolbars use compact unframed symbols and native chrome has a restrained 0.94 alpha when transparency is on.
 The system transparency switch makes it opaque. Document and editor content keeps a high-contrast palette surface.
+
+### D20 – One command installs a bootable desktop (2026-11-27)
+- **Where:** `aco-arch-dotfiles/install.sh` (`enable_desktop_services`), registry `"optional"` flag.
+- **What:** a desktop installation (base, standard, full) also enables the ACO login screen (SDDM through
+  `aco-login`) with `graphical.target`, Bluetooth, power profiles and NetworkManager, effective at the next boot.
+  An already used login screen or network service (systemd-networkd, iwd, connman, dhcpcd, netctl) is never
+  replaced; `--no-services` skips the step. The login shell stays untouched (the terminals start zsh themselves).
+  greetd became `"optional"`: neither the base nor the full metapackage pulls a second login manager.
+- **Why:** the user wants one command that leaves a complete, usable system. This supersedes the earlier rule that
+  the installer never touches system services.
+
+### D21 – Mirrors and test repositories stay signature-checked (2026-11-27)
+- **Where:** `install.sh --repo-server https://…|file://… --fingerprint <40 hex>`.
+- **Why:** installing from a local build (VM test) or a mirror must not weaken verification: the caller names the
+  key, the installer still requires signed packages and databases. Plain http:// is refused.
