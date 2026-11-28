@@ -22,11 +22,34 @@ Things that cost time once. Read before debugging in the VM or the registry.
 - **set -e and helper functions:** a function whose last test fails returns 1 and ends the script; end such helpers
   with `return 0`.
 - **QEMU `sendkey` and the German layout:** the VM uses `kb_layout = "de"`, so QEMU's `z` arrives as `y` and the
-  other way round (`sendkey ctrl-y` = Ctrl+Z). `mouse_move` is relative and drops quick successive moves; prefer
-  keyboard tests.
+  other way round (`sendkey ctrl-y` = Ctrl+Z). `mouse_move` is relative and drops quick successive moves; to
+  click, place the cursor with `vm/vm.sh hypr "dispatch 'hl.dsp.cursor.move({ x = X, y = Y })'"` and send
+  `mouse_button 1` then `mouse_button 0`; `mouse_move 0 0 -2` scrolls down (positive scrolls up).
 - **RefCell in `if let`:** `if let Some(x) = cell.borrow().clone() { cell.replace(..) }` panics in edition 2021 –
   the borrow lives until the end of the `if let`. Bind the value first.
 - **Application accelerators beat text fields:** `set_accels_for_action` fires before an entry sees the key, so file
   shortcuts (Ctrl+C/V/X, Delete) belong in a `ShortcutController` in the bubble phase instead.
 - **GVfs trash listing lags:** a file trashed a moment ago may be missing from `trash:///`; read the `.trashinfo`
   files for undo (aco-files `trash.rs`).
+- **An app whose signal handlers hold only `Weak` references is dropped right after `build`**, and with it the
+  GStreamer player (state NULL, nothing plays, no error). Keep the `Rc` alive, e.g. in a thread-local list of open
+  windows that `close-request` empties (aco-video `app.rs`).
+- **`gst-launch-1.0` prints lowercase state names** (`(GstState)playing`); grep accordingly. Test videos made with
+  `ffmpeg -f lavfi -i testsrc … -c:v libx264` default to yuv444p, which many decoders and sinks refuse: add
+  `-pix_fmt yuv420p`.
+- **A GStreamer seek before preroll is dropped silently.** Use `Player::seek`, which waits for READY→PAUSED.
+- **gtk4paintablesink builds its GL context on the main thread** when it leaves NULL (≈0.6 s with software GL in
+  the VM): don't go through NULL between titles, and switch the view without a crossfade, which would stall.
+- **Hyprland window rule effects:** `rounding = 0`, not `no_rounding` (`hyprctl configerrors`: unknown field). The
+  stubs in `/usr/share/hypr/stubs/hl.meta.lua` list workspace-rule fields; effect names are in
+  `strings /usr/bin/Hyprland`.
+- **Cargo patch and lock file:** with the VM-only `.cargo/config.toml` patch the lock records aco-common as a path
+  package, and `cargo update -p aco-common` then says "did not match any packages". Remove the patch, put the
+  repository's `Cargo.lock` back, then update.
+- **tar from macOS** adds `LIBARCHIVE.xattr.com.apple.provenance` headers (harmless warnings in the VM); use
+  `tar --no-xattrs`.
+- **little_exif can panic on malformed files** (format codes, HEIF boxes); with `panic = "abort"` that ends the
+  process. Parse untrusted metadata in a helper process (D26).
+- **A removed GPS block leaves an empty `GPSTag` pointer** with little_exif (no position data remains); exiv2 shows
+  `Exif.Image.GPSTag` with no `GPSInfo` entries.
+

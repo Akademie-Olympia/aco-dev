@@ -3,14 +3,17 @@
 Where the project stands and what comes next. Update the status and tick tasks in the same commit as the work.
 Vision and definition of done: [VISION.md](VISION.md). Why things are as they are: [DECISIONS.md](DECISIONS.md).
 
-## Status (2026-11-27)
+## Status (2026-11-28)
 
 Done and pushed to `develop` of every repository:
 - Desktop: transparent macOS-like bar with Arch menu and workspace circles (per monitor), control centre,
   notification side panel, lock screen, SDDM login, energy menu, wave wallpaper, profiles aco/graphit/kuehl/warm,
   light/dark, accent, transparency.
-- Native apps (Rust, GTK 4): settings, file manager (aco-files), Musik (+ mini player, MPRIS), Video, Bilder, PDF,
-  Editor; shared crate aco-common.
+- Native apps (Rust, GTK 4): settings, file manager (aco-files), Music (+ mini player, MPRIS, speed), Video
+  (streaming-style player, DVDs), Images (EXIF properties and privacy), PDF, Editor; shared crate aco-common with
+  appearance, translations (English first, PO files) and the GStreamer player.
+- Desktop controls: 24/12-hour time, focus modes (`aco-focus`), night light (`aco-nightlight`), keyboard window
+  mode (Super+M), no window gaps. Plan and status of the remaining controls: [PLAN-DESKTOP-CONTROLS.md](PLAN-DESKTOP-CONTROLS.md).
 - Theming of Dolphin/KDE (aco-qt), Obsidian (aco-obsidian) and Code - OSS (aco-code, verified in the VM).
 - Packaging: native package definitions, add-on groups, `aco-arch-dotfiles-full`, installer flags
   `--minimal --full --with`, `aco install|remove|groups`. Registry tests and component checks (32) pass in the VM;
@@ -30,7 +33,7 @@ Not done: nothing is on `main` yet, so the signed registry does not contain the 
 - Native workspace pass across Settings, Files, Editor, PDF and the media apps. Settings pages are searchable,
   Files has a dedicated address bar, Editor reports syntax and position, and PDF has thumbnail navigation and
   individual search matches. Compact toolbars and lightly translucent chrome preserve readable content surfaces.
-- The base and minimal installation include all seven native apps, including Musik, Video and Bilder.
+- The base and minimal installation include all seven native apps, including Music, Video and Images.
 
 ## Release checklist (user step – agents never touch `main`)
 
@@ -50,10 +53,13 @@ Not done: nothing is on `main` yet, so the signed registry does not contain the 
    remembering the window size, video previews (ffmpegthumbnailer when installed), a D-Bus activation file for
    `org.freedesktop.FileManager1` once Dolphin is gone from most installs. Mouse-driven checks (drag and drop,
    undo button in the toast) still need a manual pass – the QEMU monitor mouse is unreliable.
-2. Media keys through `playerctl` in aco-hypr and a float rule for the Musik "Mini-Player" window.
-3. Firefox in the ACO look (follows GTK; check whether a small `user.js`/userChrome add-on is worth it).
-4. Idle-load check of the whole desktop (RAM/CPU after login) and a note in VISION.md.
-5. `aco-common`: when it changes, bump each app with `cargo update -p aco-common` and commit the lock files.
+2. Clock app (aco-clock, W7), bar menus (aco-panel, W3), settings pages for default apps, date and time,
+   enterprise Wi-Fi (W2), the file manager menu and slim header (W1); then English for the shell scripts and
+   aco-settings/aco-files (D22).
+3. Media keys through `playerctl` in aco-hypr and a float rule for the music mini player window.
+4. Firefox in the ACO look (follows GTK; check whether a small `user.js`/userChrome add-on is worth it).
+5. Idle-load check of the whole desktop (RAM/CPU after login) and a note in VISION.md.
+6. `aco-common`: when it changes, bump each app with `cargo update -p aco-common` and commit the lock files.
 
 ## aco-files – file manager specification (implemented in 0.1.0)
 

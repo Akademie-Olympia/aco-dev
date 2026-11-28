@@ -121,3 +121,54 @@ The system transparency switch makes it opaque. Document and editor content keep
 - **Where:** `install.sh --repo-server https://…|file://… --fingerprint <40 hex>`.
 - **Why:** installing from a local build (VM test) or a mirror must not weaken verification: the caller names the
   key, the installer still requires signed packages and databases. Plain http:// is refused.
+
+### D22 – English first, translations from PO files (2026-11-28)
+- **Where:** `aco-common/src/i18n.rs`, `po/<lang>.po` in every app, `tools/i18n-check.py`.
+- **What:** all source text is English; German (and any other language) comes from gettext PO catalogs that are
+  embedded at build time and can be overridden or extended in `~/.local/share/aco/locale/<lang>/<app>.po`. The
+  language follows `LANGUAGE`/`LC_*`/`LANG`. A small own parser (msgid/msgstr, plurals, escapes, fuzzy skipped)
+  instead of the gettext runtime: no `.mo` build step, no C library, translations ship inside the binary.
+- **Why:** the user wants the system primarily English with language files. Shell scripts, menus and bar texts
+  follow in a separate pass (same PO files, a small `aco-tr` helper); the bar labels are already English.
+
+### D23 – Windows are placed with the keyboard through a window mode (2026-11-28)
+- **Where:** `aco-hypr/windows.lua`, `windows.sh`; waybar shows the mode as a pill.
+- **What:** Super+M enters "window mode": 1–9 sends the window to monitor n (Shift: and follow), ←/→ to the
+  neighbour, G fetches a window from anywhere to the current workspace (picker), S sends it back, B returns,
+  Esc leaves. Direct shortcuts exist for the common moves (Super+Shift+G fetch, Super+Ctrl+G send, Super+O next
+  monitor). Super+M no longer ends the session (logout: Super+Shift+E or the power menu).
+- **Why:** "window X to monitor 4" and "get that window here" without the mouse; a mode keeps the shortcuts short
+  and discoverable.
+
+### D24 – No gaps between windows (2026-11-28)
+- **Where:** `aco-theme/defaults.conf` (`gaps_in = 0`, `gaps_out = 0`), window rule `square-tiles` in
+  `aco-hypr/hyprland.lua`.
+- **What:** tiled windows sit edge to edge with square corners, no shadow and the 1 px border as separator;
+  floating windows (dialogs, mini player) keep the rounded corners and the soft shadow.
+- **Why:** user request: maximum screen space, the gap "should go completely". The gap tokens stay, so a profile
+  or the user can bring gaps back with `aco-theme`.
+
+### D25 – The video player behaves like a streaming service (2026-11-28)
+- **Where:** `aco-video`, `aco-common/src/player.rs`.
+- **What:** a start page with *Continue watching*, resume at the last position (videos over two minutes, the last
+  30 s count as watched), the next file of the folder after an *Up next* countdown, speed 0.25–3× with the pitch
+  kept (scaletempo) that carries over to the next title with an easy *Back to normal*. DVDs through GStreamer's
+  resindvd (`dvd://` for a drive, an ISO or a VIDEO_TS folder); `libdvdcss` stays an optional dependency the user
+  installs for encrypted discs.
+- **Why:** "watch films like on streaming services", all formats, DVD images, speed with reset.
+
+### D26 – Untrusted picture metadata is parsed in a helper process (2026-11-28)
+- **Where:** `aco-images/src/exif.rs` (`aco-images --exif read|write|strip-location|strip-all|copy`).
+- **What:** EXIF is read and written with little_exif (pure Rust) only inside a short-lived child process of the
+  same binary; the viewer talks to it over stdin/stdout. Files change through a `.part` copy that keeps the
+  permissions and is renamed over the original (symlinks are followed). Saving a rotated or cropped picture
+  carries the metadata over with orientation 1 and without the stale thumbnail.
+- **Why:** pictures come from anywhere; little_exif has reachable `panic!`s on malformed data and the release
+  profile aborts on panic. In the helper, a bad file ends the helper, not the viewer. No C++ exiv2 in the process.
+
+### D27 – The player keeps its outputs open between titles and defers jumps (2026-11-28)
+- **Where:** `aco-common/src/player.rs` (`open_uri` goes to READY, `seek`/`set_rate` before preroll are pending).
+- **Why:** NULL tears down gtk4paintablesink's GL context, which is rebuilt on the main thread (about 0.6 s with
+  the VM's software GL); a seek before the pipeline is prerolled is silently dropped, which broke *Continue
+  watching*. Going home still stops the player completely (NULL), so nothing stays allocated in the background.
+

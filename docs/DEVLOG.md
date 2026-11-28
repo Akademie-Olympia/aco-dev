@@ -3,6 +3,23 @@
 Short, dated notes of what was done in each working session and where. Newest first. Details live in the commits
 of the component repositories; decisions in [DECISIONS.md](DECISIONS.md).
 
+## 2026-11-28
+- **Installer:** one command installs the complete desktop (D20): login screen, network, Bluetooth and power
+  profiles enabled, signed test repositories for the VM check (D21); `vm/verify-install.sh` checks a fresh VM.
+- **Desktop controls:** 24/12-hour time everywhere (`aco-theme clock`, bar, lock screen, login), focus modes with
+  `aco-focus` (Do Not Disturb, Work, Sleep, Read; muted apps, timed modes), night light with `aco-nightlight`
+  (hyprsunset; no visible effect in QEMU, which has no colour transform).
+- **Windows:** keyboard window mode (D23) checked with a second, headless monitor; window gaps removed (D24).
+- **Languages:** English first with PO catalogs (D22); music, video and images are English with German catalogs,
+  the bar labels are English. `tools/i18n-check.py` keeps catalogs complete.
+- **Video:** streaming-style player (D25): start page with Continue watching, resume, Up next, playlist, chapters,
+  tracks, speed with reset, DVD folders/images; checked in the VM (resume after the deferred-seek fix, speed carried
+  to the next title, DVD playback, German UI). Player fixes in aco-common (D27).
+- **Music:** speed menu (Ctrl+−/+/0) and MPRIS `Rate`, appearance preferences; mini player checked.
+- **Images:** properties with EXIF (camera, lens, exposure, location, description fields), editing, *Remove
+  location*, *Remove all metadata*, metadata kept when saving rotated or cropped pictures; parsing isolated in a
+  helper process (D26). Verified with exiv2 as an independent reader; 300 corrupted files: no crash.
+
 ## 2026-11-27
 - **Compact chrome refinement:** shared GTK workspaces now use slim unframed tool actions, quieter navigation,
   circular accent swatches and a 0.94 chrome alpha with the existing transparency toggle. Files and Editor expose

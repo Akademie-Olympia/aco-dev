@@ -37,11 +37,11 @@ once at startup (after the first `activate`):
 ```rust
 let appearance = aco_common::appearance::Appearance::init("aco-files"); // Rc<Appearance>
 // settings dialog:
-dialog.add(&appearance.page()); // page "Darstellung"
+dialog.add(&appearance.page()); // page "Appearance"
 appearance.connect_changed(|a| { /* a.is_transparent() … */ });
 ```
 
-By default the app follows the system profile live (profile, light/dark, accent, transparency). In "Darstellung" each
+By default the app follows the system profile live (profile, light/dark, accent, transparency). In "Appearance" each
 app can choose its own profile (aco, graphit, kuehl, warm, any palette), mode, accent, transparency on/off with its own
 opacity, and edit an own CSS file (`~/.config/aco/apps/<app>.css`, reloaded on save). Choices are stored in
 `~/.config/aco/apps/<app>.conf`.
@@ -49,6 +49,25 @@ opacity, and edit an own CSS file (`~/.config/aco/apps/<app>.css`, reloaded on s
 - Never hard-code colours: use libadwaita colours (`@accent_bg_color`, `var(--window-bg-color)`, …).
 - With transparency the window chrome uses a restrained tint (Hyprland blurs behind it); popovers and dialogs stay
   solid. Content that must stay readable as a "sheet" (document pages, PDF pages, pictures) is drawn opaque by the app.
+
+## Languages (English first, PO files)
+
+The source text is English; translations are gettext PO files read by `aco_common::i18n` (no gettext runtime).
+
+```rust
+aco_common::i18n::init("aco-video", &[("de", include_str!("../po/de.po"))]); // first line of main()
+use aco_common::tr;
+label.set_label(&tr!("Open video …"));
+tr!("{} of {}", index + 1, count)                       // placeholders are filled in order
+aco_common::i18n::fill(&aco_common::i18n::ntr("{} track", "{} tracks", n), &[&n]) // plurals
+```
+
+- The language comes from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`; untranslated text stays English.
+- Catalogs are embedded; `~/.local/share/aco/locale/<lang>/<app>.po` (then `/usr/share/aco/locale/…`) overrides or
+  adds languages without a rebuild.
+- `python3 tools/i18n-check.py repos/<app>` lists missing and stale texts; it must report 0 missing before a commit.
+  Texts that are only looked up at run time get a `#. dynamic` comment in the PO file.
+- Desktop files: English `Name`/`Comment` with `Name[de]=`/`Comment[de]=`.
 
 ## Build and test in the VM
 
@@ -64,6 +83,10 @@ vm/vm.sh ssh 'cd ~/src/apps/<app> && CARGO_TARGET_DIR=~/src/target-shared cargo 
 vm/vm.sh hypr "dispatch 'hl.dsp.exec_cmd(\"/home/aco/src/target-shared/debug/<bin> ARGS > /tmp/<app>.log 2>&1\")'"
 vm/vm.sh shot                      # screenshot -> vm/images/shot.png (copy it to a unique name at once)
 printf 'sendkey ctrl-s\n' | nc -U vm/images/monitor.sock   # keys (German layout: y and z are swapped)
+# click: place the cursor through Hyprland, then press and release the QEMU button
+vm/vm.sh hypr "dispatch 'hl.dsp.cursor.move({ x = 480, y = 254 })'"
+printf 'mouse_button 1\n' | nc -U vm/images/monitor.sock; printf 'mouse_button 0\n' | nc -U vm/images/monitor.sock
+printf 'mouse_move 0 0 -2\n' | nc -U vm/images/monitor.sock   # wheel: scroll down
 vm/vm.sh ssh 'pkill -x <bin>'      # close your app again
 ```
 

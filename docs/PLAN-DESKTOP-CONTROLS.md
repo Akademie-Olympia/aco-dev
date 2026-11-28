@@ -20,6 +20,24 @@ Shared command contracts are fixed here so the pieces can be built in parallel. 
   visual-only alerts, with or without a system notification.
 - **Night light** (warmer colours in the evening) and quick switching of the visual profiles.
 
+## Status (2026-11-28)
+
+| Workstream | Status |
+| --- | --- |
+| W1 Files | open: menu with Open with/Move to/Compress/Extract submenus, slim header, English |
+| W2 Settings pages | open |
+| W3 Bar menus (aco-panel) | open |
+| W4 Focus modes | done (`aco-focus`, swaync rules, timers) |
+| W5 Night light | done (`aco-nightlight`, hyprsunset) |
+| W6 Time format | done (bar, lock screen, login, tokens) |
+| W7 Clock app | in progress |
+| W8 Music and video | video done (D25); music: speed done, remote libraries, playlists and radio open |
+| W9 Release check | after W1–W8 |
+| Keyboard window placement | done (D23) |
+| No window gaps | done (D24) |
+| Image metadata (EXIF) | done (D26) |
+| English first, language files | apps done for Music, Video, Images; shell scripts, aco-settings, aco-files open (D22) |
+
 ## Workstreams
 
 ### W1 – Files (aco-files)
