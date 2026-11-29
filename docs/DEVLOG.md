@@ -3,6 +3,15 @@
 Short, dated notes of what was done in each working session and where. Newest first. Details live in the commits
 of the component repositories; decisions in [DECISIONS.md](DECISIONS.md).
 
+## 2026-11-29
+- **Clock app** (new repository aco-clock, package `aco-arch-dotfiles-clock` in the base desktop): world clock,
+  alarms, stopwatch with laps, timers with presets; ringing through systemd user timers (D28). Checked end to end in
+  the VM with the app closed: the alarm rang on time with window, looping sound and critical notification, snooze
+  rescheduled it, it rang again under Do Not Disturb, Stop ended it, the one-time alarm switched itself off and no
+  units were left; a timer rang with the app closed; pause, resume and delete leave no stale units; German UI.
+  Registry: 70 tests and the component check pass.
+- **Bar:** English labels; window names for the clock.
+
 ## 2026-11-28
 - **Installer:** one command installs the complete desktop (D20): login screen, network, Bluetooth and power
   profiles enabled, signed test repositories for the VM check (D21); `vm/verify-install.sh` checks a fresh VM.

@@ -13,7 +13,7 @@ Done and pushed to `develop` of every repository:
   (streaming-style player, DVDs), Images (EXIF properties and privacy), PDF, Editor; shared crate aco-common with
   appearance, translations (English first, PO files) and the GStreamer player.
 - Desktop controls: 24/12-hour time, focus modes (`aco-focus`), night light (`aco-nightlight`), keyboard window
-  mode (Super+M), no window gaps. Plan and status of the remaining controls: [PLAN-DESKTOP-CONTROLS.md](PLAN-DESKTOP-CONTROLS.md).
+  mode (Super+M), no window gaps, clock app with alarms and timers (aco-clock). Plan and status of the remaining controls: [PLAN-DESKTOP-CONTROLS.md](PLAN-DESKTOP-CONTROLS.md).
 - Theming of Dolphin/KDE (aco-qt), Obsidian (aco-obsidian) and Code - OSS (aco-code, verified in the VM).
 - Packaging: native package definitions, add-on groups, `aco-arch-dotfiles-full`, installer flags
   `--minimal --full --with`, `aco install|remove|groups`. Registry tests and component checks (32) pass in the VM;
@@ -53,7 +53,7 @@ Not done: nothing is on `main` yet, so the signed registry does not contain the 
    remembering the window size, video previews (ffmpegthumbnailer when installed), a D-Bus activation file for
    `org.freedesktop.FileManager1` once Dolphin is gone from most installs. Mouse-driven checks (drag and drop,
    undo button in the toast) still need a manual pass – the QEMU monitor mouse is unreliable.
-2. Clock app (aco-clock, W7), bar menus (aco-panel, W3), settings pages for default apps, date and time,
+2. Bar menus (aco-panel, W3), settings pages for default apps, date and time,
    enterprise Wi-Fi (W2), the file manager menu and slim header (W1); then English for the shell scripts and
    aco-settings/aco-files (D22).
 3. Media keys through `playerctl` in aco-hypr and a float rule for the music mini player window.

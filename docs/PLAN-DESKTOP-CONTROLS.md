@@ -30,7 +30,7 @@ Shared command contracts are fixed here so the pieces can be built in parallel. 
 | W4 Focus modes | done (`aco-focus`, swaync rules, timers) |
 | W5 Night light | done (`aco-nightlight`, hyprsunset) |
 | W6 Time format | done (bar, lock screen, login, tokens) |
-| W7 Clock app | in progress |
+| W7 Clock app | done (aco-clock, D28) |
 | W8 Music and video | video done (D25); music: speed done, remote libraries, playlists and radio open |
 | W9 Release check | after W1–W8 |
 | Keyboard window placement | done (D23) |

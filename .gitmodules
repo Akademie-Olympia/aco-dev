@@ -138,3 +138,7 @@
 	path = repos/aco-files
 	url = https://github.com/Akademie-Olympia/aco-files.git
 	branch = develop
+[submodule "repos/aco-clock"]
+	path = repos/aco-clock
+	url = https://github.com/Akademie-Olympia/aco-clock.git
+	branch = develop

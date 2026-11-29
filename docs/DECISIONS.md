@@ -172,3 +172,14 @@ The system transparency switch makes it opaque. Document and editor content keep
   the VM's software GL); a seek before the pipeline is prerolled is silently dropped, which broke *Continue
   watching*. Going home still stops the player completely (NULL), so nothing stays allocated in the background.
 
+### D28 – Alarms and timers ring through systemd user timers (2026-11-29)
+- **Where:** `aco-clock/src/schedule.rs`, `ring.rs`; Hyprland rule `clock-alarm`.
+- **What:** each enabled alarm is a unit pair in `~/.config/systemd/user/` (`OnCalendar=`, `AccuracySec=1s`)
+  that starts `aco-clock --ring ID`; timers and snoozes are transient `systemd-run --user --collect` units with a
+  unique name per start. `alarms.ini` is the source of truth; the app and `aco-clock --sync` rewrite the units.
+  The ring process is its own non-unique application (`org.aco.Clock.Alarm`): a floating window on every
+  workspace, the sound in a loop that gets louder, a critical notification (passes Do Not Disturb and focus
+  modes); it gives up after ten minutes with a "Missed" notification. One-time alarms switch themselves off.
+- **Why:** alarms must ring when the app is closed, and nothing may run in the background: systemd already runs
+  and costs nothing extra. Limit, stated in the app: user timers cannot wake the computer from suspend.
+
