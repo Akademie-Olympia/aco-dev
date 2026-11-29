@@ -183,3 +183,14 @@ The system transparency switch makes it opaque. Document and editor content keep
 - **Why:** alarms must ring when the app is closed, and nothing may run in the background: systemd already runs
   and costs nothing extra. Limit, stated in the app: user timers cannot wake the computer from suspend.
 
+### D29 – Archives from anywhere are unpacked defensively (2026-11-29)
+- **Where:** `aco-files/src/archive.rs`.
+- **What:** bsdtar without `-P` (no absolute paths, no `..`, no writing through links) and with
+  `--no-same-owner --no-same-permissions --no-acls --no-xattrs --no-fflags`; the listing is read first and an
+  archive whose unpacked size does not fit on the disk is refused; unpacking goes into a hidden folder that is
+  moved into place when complete (one top-level item comes out directly, several into a folder named after the
+  archive) and removed on failure or cancel. Packing writes a hidden `.part` file with explicit format options and
+  never replaces an existing archive.
+- **Why:** the user wants a file manager that is "maximally secure"; archives are a classic attack path (path
+  traversal, archive bombs, setuid files) and half-written results confuse.
+

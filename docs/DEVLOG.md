@@ -4,6 +4,12 @@ Short, dated notes of what was done in each working session and where. Newest fi
 of the component repositories; decisions in [DECISIONS.md](DECISIONS.md).
 
 ## 2026-11-29
+- **Files** (aco-files 0.2.0): one slim header (navigation, path, search, view, new, menu), the full context menu
+  (Open with ▸ apps, Move/Copy to …, Compress ▸ five formats or an own name, Unpack here/to …, New ▸ with
+  `~/Templates`, View ▸, Sort by ▸), safe archives (D29), English UI with German catalog (195 texts), dates in the
+  system's 24/12-hour format. Checked in the VM: unpack (single folder comes out directly, " (2)" for existing
+  names), a `../` archive refused with nothing written outside, a 27 GB archive bomb refused before unpacking,
+  ZIP packing, rename, properties, template, Move to … through the portal folder picker.
 - **Clock app** (new repository aco-clock, package `aco-arch-dotfiles-clock` in the base desktop): world clock,
   alarms, stopwatch with laps, timers with presets; ringing through systemd user timers (D28). Checked end to end in
   the VM with the app closed: the alarm rang on time with window, looping sound and critical notification, snooze

@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 CALL = re.compile(r'(?<![A-Za-z_])tr!\(\s*"((?:[^"\\]|\\.)*)"')
-NTR = re.compile(r'(?<![A-Za-z_])ntr\(\s*"((?:[^"\\]|\\.)*)"')
+# ntr("one", "many", n) and app helpers built on it (aco-files: counted).
+NTR = re.compile(r'(?<![A-Za-z_])(?:ntr|counted)\(\s*"((?:[^"\\]|\\.)*)"')
 
 
 def unescape(text):

@@ -24,7 +24,7 @@ Shared command contracts are fixed here so the pieces can be built in parallel. 
 
 | Workstream | Status |
 | --- | --- |
-| W1 Files | open: menu with Open with/Move to/Compress/Extract submenus, slim header, English |
+| W1 Files | done (D29): menu, slim header, safe archives, English; default apps in the settings follow with W2 |
 | W2 Settings pages | open |
 | W3 Bar menus (aco-panel) | open |
 | W4 Focus modes | done (`aco-focus`, swaync rules, timers) |
@@ -36,7 +36,7 @@ Shared command contracts are fixed here so the pieces can be built in parallel. 
 | Keyboard window placement | done (D23) |
 | No window gaps | done (D24) |
 | Image metadata (EXIF) | done (D26) |
-| English first, language files | apps done for Music, Video, Images; shell scripts, aco-settings, aco-files open (D22) |
+| English first, language files | Music, Video, Images, Clock, Files done; shell scripts, aco-settings, Editor, PDF open (D22) |
 
 ## Workstreams
 

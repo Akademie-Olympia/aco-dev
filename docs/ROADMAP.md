@@ -22,8 +22,9 @@ Done and pushed to `develop` of every repository:
   conflict dialog, move with "skip" (skipped files stay), duplicate, new folder, rename, properties, settings, trash
   with undo (Ctrl+Z), SFTP share with the GVfs password dialog, `FileManager1.ShowItems` over D-Bus, "show in
   folder" by argument. Release binary 958 KB, about 65 MB own memory with a folder of pictures open.
-- Not exercised yet (need a manual pass with a real mouse/hardware): drag and drop, the "Rückgängig" button in the
-  toast, eject/unmount of drives, "open with", compress/extract, SMB shares. aco-code's first-run
+- Not exercised yet (need a manual pass with a real mouse/hardware): drag and drop, the "Undo" button in the
+  toast, eject/unmount of drives, SMB shares. Open with, compress/extract, Move/Copy to and templates were checked
+  in the VM on 2026-11-29. aco-code's first-run
   `settings.json` is written correctly; its effect inside Code (no chat panel) was not looked at.
 
 Not done: nothing is on `main` yet, so the signed registry does not contain the new packages. See the release checklist.
@@ -58,8 +59,7 @@ Not done: nothing is on `main` yet, so the signed registry does not contain the 
    `org.freedesktop.FileManager1` once Dolphin is gone from most installs. Mouse-driven checks (drag and drop,
    undo button in the toast) still need a manual pass – the QEMU monitor mouse is unreliable.
 2. Bar menus (aco-panel, W3), settings pages for default apps, date and time,
-   enterprise Wi-Fi (W2), the file manager menu and slim header (W1); then English for the shell scripts and
-   aco-settings/aco-files (D22).
+   enterprise Wi-Fi (W2); then English for the shell scripts, aco-settings, Editor and PDF (D22).
 3. Media keys through `playerctl` in aco-hypr and a float rule for the music mini player window.
 4. Firefox in the ACO look (follows GTK; check whether a small `user.js`/userChrome add-on is worth it).
 5. Idle-load check of the whole desktop (RAM/CPU after login) and a note in VISION.md.
