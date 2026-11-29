@@ -40,12 +40,16 @@ Not done: nothing is on `main` yet, so the signed registry does not contain the 
 1. Merge `develop` → `main` in every component repository first, `aco-arch-dotfiles` last (its `main` lists the new
    repositories; the registry clones their `main`).
 2. The new repositories (aco-music, aco-video, aco-images, aco-pdf, aco-edit, aco-media-tools, aco-code, aco-obsidian,
-   aco-settings, aco-qt, aco-sddm, aco-rofi, aco-greetd) need the `DOTFILES_DISPATCH_TOKEN` secret (or an
-   organisation secret) so their `main` pushes trigger a registry build.
+   aco-settings, aco-qt, aco-sddm, aco-rofi, aco-greetd, aco-clock) need the `DOTFILES_DISPATCH_TOKEN` secret (or an
+   organisation secret) so their `main` pushes trigger a registry build. **aco-clock has no `main` branch yet**:
+   create it from `develop` (the base metapackage depends on `aco-arch-dotfiles-clock`, so the release breaks
+   without it).
 3. Watch the first `packages.yml` run: it installs the native build dependencies and compiles seven apps.
    Until step 1 is done, the component CI on `develop` fails with "Unknown component repository" because it loads
    the checks from `aco-arch-dotfiles` `main` – expected, not a bug.
 4. Fresh VM from the base image: `install.sh --full`, then `aco groups`; rebuild the golden image.
+5. Re-run the from-scratch check (`INSTANCE=fresh vm/vm.sh fresh`, `vm/verify-install.sh`): it was last run before
+   the clock package, little_exif and the new GStreamer dependencies (gstreamer-video) were added.
 
 ## Next tasks (in order)
 

@@ -52,4 +52,6 @@ Things that cost time once. Read before debugging in the VM or the registry.
   process. Parse untrusted metadata in a helper process (D26).
 - **A removed GPS block leaves an empty `GPSTag` pointer** with little_exif (no position data remains); exiv2 shows
   `Exif.Image.GPSTag` with no `GPSInfo` entries.
+- **A removed monitor keeps its swaybg** (aco-wallpaper starts one per output and does not stop it when the output
+  goes away, e.g. after `hyprctl output remove`); end it by hand until the wallpaper tool follows output removal.
 
