@@ -4,6 +4,12 @@ Short, dated notes of what was done in each working session and where. Newest fi
 of the component repositories; decisions in [DECISIONS.md](DECISIONS.md).
 
 ## 2026-11-29
+- **Settings: default apps** (aco-settings 0.2.0, first page in English with German catalog): browser, mail,
+  calendar, folders, music, videos, pictures, PDF, text, archives; changes go through GIO into
+  `~/.config/mimeapps.list` (only the types the app declares), "Use the ACO apps" sets the installed ACO apps.
+  Checked in the VM: Music → mpv wrote all its audio types, the ACO button switched four categories, German UI.
+  Found on the way: Music, Video and Images named icons no installed theme has (broken in the launcher); they now
+  use AdwaitaLegacy's `audio-/video-/image-x-generic` until the apps get own icons.
 - **Files** (aco-files 0.2.0): one slim header (navigation, path, search, view, new, menu), the full context menu
   (Open with ▸ apps, Move/Copy to …, Compress ▸ five formats or an own name, Unpack here/to …, New ▸ with
   `~/Templates`, View ▸, Sort by ▸), safe archives (D29), English UI with German catalog (195 texts), dates in the

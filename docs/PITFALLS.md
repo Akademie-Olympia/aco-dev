@@ -54,4 +54,7 @@ Things that cost time once. Read before debugging in the VM or the registry.
   `Exif.Image.GPSTag` with no `GPSInfo` entries.
 - **A removed monitor keeps its swaybg** (aco-wallpaper starts one per output and does not stop it when the output
   goes away, e.g. after `hyprctl output remove`); end it by hand until the wallpaper tool follows output removal.
+- **Desktop file icons must exist in an installed theme** (Adwaita, AdwaitaLegacy, hicolor): a name like
+  `multimedia-audio-player` silently gives a broken icon in the launcher and in "Open with". Check with
+  `find /usr/share/icons -name '<icon>.*'`.
 
