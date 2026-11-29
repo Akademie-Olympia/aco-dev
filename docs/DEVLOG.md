@@ -4,6 +4,11 @@ Short, dated notes of what was done in each working session and where. Newest fi
 of the component repositories; decisions in [DECISIONS.md](DECISIONS.md).
 
 ## 2026-11-29
+- **Settings: date & time:** 24/12-hour clock for the whole desktop (bar switched to "09:34 PM" and back), time zone
+  with search and automatic time through systemd-timedated; polkit agent added to the session (D30). Checked in the
+  VM: the password prompt appears in the ACO look, cancelling leaves everything unchanged with a clear message and
+  the switch flips back. Setting a zone with the password was not tried (agents do not type passwords into system
+  prompts).
 - **Settings: default apps** (aco-settings 0.2.0, first page in English with German catalog): browser, mail,
   calendar, folders, music, videos, pictures, PDF, text, archives; changes go through GIO into
   `~/.config/mimeapps.list` (only the types the app declares), "Use the ACO apps" sets the installed ACO apps.

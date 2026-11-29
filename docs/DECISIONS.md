@@ -194,3 +194,12 @@ The system transparency switch makes it opaque. Document and editor content keep
 - **Why:** the user wants a file manager that is "maximally secure"; archives are a classic attack path (path
   traversal, archive bombs, setuid files) and half-written results confuse.
 
+### D30 – A polkit agent runs in the session: polkit-gnome (2026-11-29)
+- **Where:** `aco-hypr/hyprland.lua` (autostart), dependency of `aco-arch-dotfiles-hypr`.
+- **What:** `/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1` starts with Hyprland and asks for the
+  administrator password when an app requests a system change (time zone, automatic time, disks, …). Apps call the
+  system services over D-Bus with interactive authorisation; no `pkexec`, no `sudo` from apps.
+- **Why:** without an agent every such request fails silently. polkit-gnome only needs GTK 3, which the desktop has
+  anyway, takes about 28 MB and follows the ACO look through aco-gtk3; hyprpolkitagent would pull in Qt 6 Quick.
+  polkit asks for the password of a `wheel` member, or root's when the user is not in `wheel`.
+
