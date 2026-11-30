@@ -12,6 +12,10 @@ of the component repositories; decisions in [DECISIONS.md](DECISIONS.md).
   appearance (light/dark, accent, night light), focus (Work for 1 h, off). Network, Bluetooth and brightness only in
   their fallback states (the VM has no NetworkManager, Wi-Fi, Bluetooth or backlight); their parsers have tests.
   Timing in the VM with software rendering: 0.16–0.32 s per click while running, 1.8 s on the first click.
+  Checked on the final build: the keyboard comes back after Escape and after an outside click (typed into a
+  terminal), idle exit through the D-Bus path, the control centre's Focus button, a click on the clock closes the
+  panel, and one process places panels on the main monitor, a second monitor and the main monitor again after the
+  second one was removed.
 
 ## 2026-11-29
 - **Settings: date & time:** 24/12-hour clock for the whole desktop (bar switched to "09:34 PM" and back), time zone

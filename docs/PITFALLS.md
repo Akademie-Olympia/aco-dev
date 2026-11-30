@@ -66,4 +66,7 @@ Things that cost time once. Read before debugging in the VM or the registry.
   per-click actions use `busctl --user call … org.freedesktop.Application ActivateAction` from a small script.
 - **Dev builds in the VM:** `/usr/local/bin/aco-panel` and `aco-panel-open` are links to the dev build so waybar
   (PATH without `~/.local/bin`) can start them; remove them before testing the package.
+- **A layer surface cannot move to another monitor.** A kept (hidden) gtk4-layer-shell window stays on the monitor
+  it was made for; build a new one when the target monitor changes or disappeared (aco-panel `Shell::surface`).
+- **`pkill -f` over ssh:** write the pattern so it does not match itself, e.g. `pkill -f "swaybg -o TEST-[2]"`.
 
