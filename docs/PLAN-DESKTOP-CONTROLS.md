@@ -26,7 +26,7 @@ Shared command contracts are fixed here so the pieces can be built in parallel. 
 | --- | --- |
 | W1 Files | done (D29): menu, slim header, safe archives, English; default apps in the settings follow with W2 |
 | W2 Settings pages | default apps and date & time done; enterprise Wi-Fi, focus and night light pages open |
-| W3 Bar menus (aco-panel) | open |
+| W3 Bar menus (aco-panel) | done (D31); network, Bluetooth and brightness not yet checked on real hardware |
 | W4 Focus modes | done (`aco-focus`, swaync rules, timers) |
 | W5 Night light | done (`aco-nightlight`, hyprsunset) |
 | W6 Time format | done (bar, lock screen, login, tokens) |

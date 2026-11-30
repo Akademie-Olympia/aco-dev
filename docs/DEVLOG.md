@@ -3,6 +3,16 @@
 Short, dated notes of what was done in each working session and where. Newest first. Details live in the commits
 of the component repositories; decisions in [DECISIONS.md](DECISIONS.md).
 
+## 2026-11-30
+- **Bar menus** (new repository aco-panel, package `aco-arch-dotfiles-panel` in the base desktop, D31): sound,
+  network, Bluetooth, display, focus and appearance panels; waybar wiring (left menu, right settings, middle mute,
+  focus module, Bluetooth visible while on); swaync control centre and notification texts in English with a Focus
+  button. Checked in the VM: position under the click and on a second (headless) monitor, Escape, outside click,
+  second click, switching by clicking another symbol, idle exit, typing; sound (volume, mute, devices),
+  appearance (light/dark, accent, night light), focus (Work for 1 h, off). Network, Bluetooth and brightness only in
+  their fallback states (the VM has no NetworkManager, Wi-Fi, Bluetooth or backlight); their parsers have tests.
+  Timing in the VM with software rendering: 0.16–0.32 s per click while running, 1.8 s on the first click.
+
 ## 2026-11-29
 - **Settings: date & time:** 24/12-hour clock for the whole desktop (bar switched to "09:34 PM" and back), time zone
   with search and automatic time through systemd-timedated; polkit agent added to the session (D30). Checked in the

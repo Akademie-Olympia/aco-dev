@@ -57,4 +57,13 @@ Things that cost time once. Read before debugging in the VM or the registry.
 - **Desktop file icons must exist in an installed theme** (Adwaita, AdwaitaLegacy, hicolor): a name like
   `multimedia-audio-player` silently gives a broken icon in the launcher and in "Open with". Check with
   `find /usr/share/icons -name '<icon>.*'`.
+- **Timing GUI starts with `hyprctl layers` in a loop is useless**: one call takes ~100 ms in the VM. Listen for
+  `openlayer>>NAMESPACE` on Hyprland's event socket (`.socket2.sock`) instead.
+- **QEMU monitor mouse buttons are a bit mask:** `mouse_button 1` left, `2` right, `4` middle (then `0` to release).
+- **Software OpenGL in the VM inflates GTK memory and start time** (a panel: 160 MB and 1.8 s with llvmpipe, 50 MB
+  and 0.9 s with `GSK_RENDERER=cairo`). Compare with cairo before blaming the app.
+- **Starting a GTK client only to forward a command line costs 150–300 ms** (libraries, D-Bus registration). For
+  per-click actions use `busctl --user call … org.freedesktop.Application ActivateAction` from a small script.
+- **Dev builds in the VM:** `/usr/local/bin/aco-panel` and `aco-panel-open` are links to the dev build so waybar
+  (PATH without `~/.local/bin`) can start them; remove them before testing the package.
 

@@ -49,6 +49,7 @@ group, never part of the base metapackage; **library** / **tooling** = no packag
 | --- | --- |
 | aco-common | Rust crate shared by the native apps (app start, dialogs, helpers, appearance page, translations from PO files (`i18n`, `tr!`), GStreamer `Player` behind feature `player`: speed, chapters, DVD menus). Used as a Git dependency, pinned by each app's `Cargo.lock`. |
 | aco-clock | Clock app (Rust, GTK 4): world clock, alarms, stopwatch, timers; alarms and timers ring through systemd user timers (`aco-clock --ring`). Package `aco-arch-dotfiles-clock`. |
+| aco-panel | Menus under the bar symbols (Rust, GTK 4, gtk4-layer-shell): sound, network, Bluetooth, display, focus, appearance; `aco-panel-open` hands clicks to a running instance over D-Bus. Package `aco-arch-dotfiles-panel`. |
 | aco-arch-dotfiles | installer (`install.sh`), `aco` command, signed pacman registry, packaging (`packaging/arch/`), `repositories.json`. |
 | aco-docs | shared documentation of the small components (Read the Docs). |
 

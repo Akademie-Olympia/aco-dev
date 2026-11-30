@@ -203,3 +203,15 @@ The system transparency switch makes it opaque. Document and editor content keep
   anyway, takes about 28 MB and follows the ACO look through aco-gtk3; hyprpolkitagent would pull in Qt 6 Quick.
   polkit asks for the password of a `wheel` member, or root's when the user is not in `wheel`.
 
+### D31 – Bar menus are one warm layer-shell app (2026-11-30)
+- **Where:** `aco-panel` (new repository), `aco-waybar/config.jsonc`, `aco-swaync/panel.sh`.
+- **What:** a click on a bar symbol runs `aco-panel-open NAME`, which hands the request over D-Bus
+  (`org.freedesktop.Application.ActivateAction "toggle"`, busctl, no GTK start) to a running `aco-panel` or starts
+  it. One gtk4-layer-shell surface per process, kept and only hidden between panels, anchored to all edges with
+  exclusive zone 0 (the bar stays clickable): the card sits under the cursor (Hyprland IPC `cursorpos`) on that
+  monitor, Escape, an outside click or a second click closes it, the keyboard is held only while it is visible.
+  The process ends 150 s after the last panel closed. Left click opens the menu, right click the settings page,
+  middle click mutes. swaync and aco-panel close each other, so only one menu is open.
+- **Why:** macOS-like menus under the symbols without a resident process; the D-Bus hand-over removes the
+  150–300 ms of starting a GTK client per click, the kept surface the cost of a new layer surface.
+

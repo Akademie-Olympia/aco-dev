@@ -41,10 +41,9 @@ Not done: nothing is on `main` yet, so the signed registry does not contain the 
 1. Merge `develop` → `main` in every component repository first, `aco-arch-dotfiles` last (its `main` lists the new
    repositories; the registry clones their `main`).
 2. The new repositories (aco-music, aco-video, aco-images, aco-pdf, aco-edit, aco-media-tools, aco-code, aco-obsidian,
-   aco-settings, aco-qt, aco-sddm, aco-rofi, aco-greetd, aco-clock) need the `DOTFILES_DISPATCH_TOKEN` secret (or an
-   organisation secret) so their `main` pushes trigger a registry build. **aco-clock has no `main` branch yet**:
-   create it from `develop` (the base metapackage depends on `aco-arch-dotfiles-clock`, so the release breaks
-   without it).
+   aco-settings, aco-qt, aco-sddm, aco-rofi, aco-greetd, aco-clock, aco-panel) need the `DOTFILES_DISPATCH_TOKEN` secret (or an
+   organisation secret) so their `main` pushes trigger a registry build. **aco-clock and aco-panel have no `main` branch yet**:
+   create them from `develop` (the base metapackage depends on both, so the release breaks without them).
 3. Watch the first `packages.yml` run: it installs the native build dependencies and compiles seven apps.
    Until step 1 is done, the component CI on `develop` fails with "Unknown component repository" because it loads
    the checks from `aco-arch-dotfiles` `main` – expected, not a bug.
@@ -58,8 +57,8 @@ Not done: nothing is on `main` yet, so the signed registry does not contain the 
    remembering the window size, video previews (ffmpegthumbnailer when installed), a D-Bus activation file for
    `org.freedesktop.FileManager1` once Dolphin is gone from most installs. Mouse-driven checks (drag and drop,
    undo button in the toast) still need a manual pass – the QEMU monitor mouse is unreliable.
-2. Bar menus (aco-panel, W3), settings pages for default apps, date and time,
-   enterprise Wi-Fi (W2); then English for the shell scripts, aco-settings, Editor and PDF (D22).
+2. Settings: enterprise Wi-Fi with certificates (W2); a pass on real hardware for the network, Bluetooth and
+   brightness menus; then English for the shell scripts, the older settings pages, Editor and PDF (D22).
 3. Media keys through `playerctl` in aco-hypr and a float rule for the music mini player window.
 4. Firefox in the ACO look (follows GTK; check whether a small `user.js`/userChrome add-on is worth it).
 5. Idle-load check of the whole desktop (RAM/CPU after login) and a note in VISION.md.
